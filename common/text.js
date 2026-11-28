@@ -1,14 +1,4 @@
 
-function amp_encode(text, replaceBreaks=false) {
-    if (!text) return text;
-    var newText = text;
-    newText = newText.replace(/&/g,'&amp;');
-    newText = newText.replace(/</g,'&lt;');
-    newText = newText.replace(/>/g,'&gt;');
-    if (replaceBreaks) newText = newText.replace(/\n/g,'<br/>');
-    return newText;
-}
-
 var now = Object();
 now.format = function (str){
     var true_now = new Date();
@@ -108,14 +98,12 @@ var ParamText = class ParamText {
         }
     };
 }
-var param_text = ParamText;
 
 // for being imported as node module
 if (typeof module === 'undefined') {
   // skip if not running node
 } else {
   module.exports = {
-    amp_encode: amp_encode,
     now: now,
     ParamText: ParamText,
   };
